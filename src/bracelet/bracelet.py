@@ -4,7 +4,7 @@ from dotenv import load_dotenv
 load_dotenv() # Just incase.
 
 global __version__
-__version__ = "1.0.0"
+__version__ = "1.0.1"
 global __endpoint__
 __endpoint__ = "https://api.bracelet.oriaxen.com"
 
