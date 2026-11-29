@@ -28,7 +28,7 @@ class Bracelet():
             return None # I will eventually handle this properly.
         if self.debug == True:
             print(f"[Bracelet] Fetching BraceletData for {UserID} using {self.endpoint}")
-        sub = True if self.endpoint.Startswith("api") else False
+        sub = True if self.endpoint.startswith("api") else False
         _data = None # Again I will handle this properly eventually.
         try:
             _data = requests.get(f'{self.endpoint}/v1/users/{self.UserID}' if sub == True else '{self.endpoint}/api/v1/users/{UserID}')

@@ -1,6 +1,6 @@
 from bracelet import Bracelet
 
-api = Bracelet()
+api = Bracelet(debug=True)
 
 print(api.fetch_data("448b2ed4-d03e-4dee-857c-14e03d3f688c"))
 
