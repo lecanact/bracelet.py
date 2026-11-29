@@ -7,6 +7,8 @@ global __version__
 __version__ = "1.0.1"
 global __endpoint__
 __endpoint__ = "https://api.bracelet.oriaxen.com"
+global __all__
+__all__= ["Bracelet", "__version__", "__endpoint__"]
 
 @dataclass
 class BraceletData:
