@@ -1,4 +1,4 @@
-import bracelet
+from bracelet import *
 
 api_test = bracelet.Bracelet(debug=True, endpoint="https://bracelet.oriaxen.com")
 

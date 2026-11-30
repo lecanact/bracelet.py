@@ -6,7 +6,9 @@ load_dotenv() # Just incase.
 __all__= ["Bracelet", "__version__", "__endpoint__"]
 
 global __version__
+__version__ = "2.0.4"
 global __endpoint__
+__endpoint__ = "https://api.bracelet.oriaxen.com"
 global err
 
 @dataclass
@@ -16,9 +18,6 @@ class BraceletData:
     kv: dict
 
 class Bracelet():
-    __version__ = "2.0.4"
-    __endpoint__ = "https://api.bracelet.oriaxen.com"
-
     """The Bracelet Object is created/registered from here to save your config."""
     def __init__(self, endpoint: str = "https://api.bracelet.oriaxen.com", debug: bool = False):
         if not endpoint.startswith("https://") or endpoint.startswith("http://"):
