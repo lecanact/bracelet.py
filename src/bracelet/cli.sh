@@ -11,6 +11,7 @@ function help-cmd() {
 
 	-h, --help - Returns this help prompt.
 	-e, --endpoint - Returns the current saved endpoint.
+	-f, --fetch <UserID> [debug (True/False)] - Returns the Raw JSON response from the Bracelet API.
 	-v, --version - Returns the version of bracelet.py you're on
 	"""
 }
@@ -23,7 +24,7 @@ try:
 except Exception as e:
     print('Failed to get version:', e)
     pass
-""" | cat
+"""
 }
 
 function endpoint-cmd() {
@@ -34,17 +35,37 @@ try:
 except Exception as e:
     print('Failed to get endpoint:', e)
     pass
-""" | cat
+"""
+}
+
+function fetch-cmd() {
+        if [[ $2 == "True" || $2 == "true" || $2 == "T" || $2 == "t" || $2 == "Y" || $2 == "y" ]]; then {
+		Debug="True"
+	} else {
+		Debug="False"
+	}
+	fi
+python3 -c """
+try:
+    from bracelet import Bracelet
+    print(Bracelet(debug=$Debug, endpoint='https://api.bracelet.oriaxen.com').fetch_data('$1'))
+except Exception as e:
+    print('Failed to fetch BraceletData for', '$UserID', e)
+    pass
+"""
 }
 
 function main() {
 	local arg1=$1
+
 	if [[ $arg1 == "-v" || $arg1 == "--version" ]]; then {
 		version-cmd
 	} elif [[ $arg1 == "-h" || $arg1 == "--help" ]]; then {
 		help-cmd
 	} elif [[ $arg1 == "-e" || $arg1 == "--endpoint" ]]; then {
 		endpoint-cmd
+	} elif [[ $arg1 == "-f" && $2 || $arg1 == "--fetch" && $2 ]]; then {
+		fetch-cmd $2 $3
 	} else {
 		help-cmd
 	}

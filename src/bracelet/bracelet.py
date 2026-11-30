@@ -3,12 +3,10 @@ from dataclasses import dataclass
 from dotenv import load_dotenv
 load_dotenv() # Just incase.
 
-global __version__
-__version__ = "2.0.3"
-global __endpoint__
-__endpoint__ = "https://api.bracelet.oriaxen.com"
-global __all__
 __all__= ["Bracelet", "__version__", "__endpoint__"]
+
+global __version__
+global __endpoint__
 global err
 
 @dataclass
@@ -17,7 +15,10 @@ class BraceletData:
     user: dict
     kv: dict
 
-class Bracelet:
+class Bracelet():
+    __version__ = "2.0.4"
+    __endpoint__ = "https://api.bracelet.oriaxen.com"
+
     """The Bracelet Object is created/registered from here to save your config."""
     def __init__(self, endpoint: str = "https://api.bracelet.oriaxen.com", debug: bool = False):
         if not endpoint.startswith("https://") or endpoint.startswith("http://"):
@@ -29,10 +30,10 @@ class Bracelet:
 
     def fetch_data(self, UserID):
         err = "No Errors Yet!"
-        if not (UserID and self and self.debug and self.endpoint):
+        if not (UserID and self and self.endpoint and self.debug):
             err = "Please initialize this properly, do not directly call this function like you just have, please do: 'from bracelet import Bracelet bc_api = Bracelet() bc_api.fetch_data('USER_ID_HERE');'"
             data = None
-        endpoint_url = f'{self.endpoint}/v1/users/{UserID}' if self.endpoint.startswith('https://api.') == True else '{self.endpoint}/api/v1/users/{UserID}'
+        endpoint_url = f'{self.endpoint}/v1/users/{UserID}' if self.endpoint.startswith('https://api.') == True else f'{self.endpoint}/api/v1/users/{UserID}'
         if self.debug == True:
             print(f"[Bracelet] Fetching BraceletData for {UserID} using {endpoint_url.replace(f'/{UserID}', '')}")
         try:
@@ -58,4 +59,4 @@ class Bracelet:
             print(f"[Bracelet] Successfully Fetched BraceletData For {data['data']['user']['username']}")
         return data['data']
 
-#Bracelet().fetch_data("448b2ed4-d03e-4dee-857c-14e03d3f688c") # Was testing here
+#print(Bracelet().fetch_data("448b2ed4-d03e-4dee-857c-14e03d3f688c")) # Was testing here
