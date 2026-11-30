@@ -1,6 +1,10 @@
-from bracelet import Bracelet
+import bracelet
 
-api_test = Bracelet(debug=True, endpoint="https://bracelet.oriaxen.com")
+api_test = bracelet.Bracelet(debug=True, endpoint="https://bracelet.oriaxen.com")
+
+print(bracelet.__version__)
+print(bracelet.__endpoint__)
+print(api_test)
 
 print(api_test.fetch_data("448b2ed4-d03e-4dee-857c-14e03d3f688c"))
 

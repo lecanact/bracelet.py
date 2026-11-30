@@ -17,9 +17,9 @@ class BraceletData:
     user: dict
     kv: dict
 
-class Bracelet():
-    """The Bracelet Object is created/registred from here to save your config."""
-    def __init__(self, endpoint: str | None = "https://api.bracelet.oriaxen.com", debug: bool = False):
+class Bracelet:
+    """The Bracelet Object is created/registered from here to save your config."""
+    def __init__(self, endpoint: str = "https://api.bracelet.oriaxen.com", debug: bool = False):
         if not endpoint.startswith("https://") or endpoint.startswith("http://"):
             print(f"[Bracelet] {endpoint} does not contain a valid scheme. (https:// or http://)")
             raise Exception
@@ -32,26 +32,30 @@ class Bracelet():
         if not (UserID and self and self.debug and self.endpoint):
             err = "Please initialize this properly, do not directly call this function like you just have, please do: 'from bracelet import Bracelet bc_api = Bracelet() bc_api.fetch_data('USER_ID_HERE');'"
             data = None
+        endpoint_url = f'{self.endpoint}/v1/users/{UserID}' if self.endpoint.startswith('https://api.') == True else '{self.endpoint}/api/v1/users/{UserID}'
         if self.debug == True:
-            print(f"[Bracelet] Fetching BraceletData for {UserID} using {self.endpoint}")
-        sub = True if self.endpoint.startswith("https://api") else False
+            print(f"[Bracelet] Fetching BraceletData for {UserID} using {endpoint_url.replace(f'/{UserID}', '')}")
         try:
-            data = requests.get(f'{self.endpoint}/v1/users/{UserID}' if sub == True else '{self.endpoint}/api/v1/users/{UserID}')
+            data = requests.get(endpoint_url)
             data = data.json()
             if self.debug == True:
-                print(f"Response: {data}")
+                print(f"[Bracelet] Response: {data}")
             if data and data['success'] and data['data']:
                 if data['success'] == False:
                     err = data['data']
             else:
                 err = f"Something really went wrong, the Bracelet API endpoint you requested ({self.endpoint}) seems to not be responding properly at all."
-                raise Exception
+                data = None
         except Exception as e:
             err = e
-            data = None # This will be handled properly eventually.
-        if self.debug == True and data == None:
-            print(f"[Bracelet] An Error Occurred While Fetching BraceletData For {UserID}: {err}")
+            data = None
+        if data == None:
+            if self.debug == True:
+                print(f"[Bracelet] An Error Occurred While Fetching BraceletData For {UserID}: {err}")
+            err = f"[Bracelet] {err}"
             return err
-        else:
+        if self.debug == True:
             print(f"[Bracelet] Successfully Fetched BraceletData For {data['data']['user']['username']}")
         return data['data']
+
+#Bracelet().fetch_data("448b2ed4-d03e-4dee-857c-14e03d3f688c") # Was testing here
