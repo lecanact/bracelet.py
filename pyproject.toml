@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "bracelet.py"
-version = "2.0.5"
+version = "2.0.6"
 authors = [
   { name="LeAndre C.", email="leandre@lecanact.me" },
 ]

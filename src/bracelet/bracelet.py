@@ -6,7 +6,7 @@ load_dotenv() # Just incase.
 __all__= ["Bracelet", "__version__", "__endpoint__"]
 
 global __version__
-__version__ = "2.0.5"
+__version__ = "2.0.6"
 global __endpoint__
 __endpoint__ = "https://api.bracelet.oriaxen.com"
 global err

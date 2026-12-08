@@ -10,7 +10,7 @@ printf "\nBracelet CLI (%s)\n
 	-h, --help - Returns this usage prompt.
 	-e, --endpoint - Returns the current saved endpoint.
 	-f, --fetch <UserID> [debug] - Returns the Raw JSON response from the Bracelet API.
-	-v, --version [-u] - Returns the version of bracelet.py you're on.
+	-v, --version [-s, --short] - Returns the version of bracelet.py you're on.
 	\n" "$(version)"
 }
 
@@ -27,7 +27,7 @@ printf "\nBracelet CLI (%s)\n
 ###}
 
 function version() {
-if [[ $2 == "-u" || $2 == "--usage" || ! $1 ]]; then {
+if [[ $2 == "-s" || $2 == "--short" || ! $1 ]]; then {
 	python3 -c "from bracelet import __version__; print(__version__)"
 	return
 }
@@ -37,14 +37,28 @@ try:
     import bracelet
     print('Bracelet Version:', bracelet.__version__)
 except Exception as e:
-    print('Failed to get version:', e)
+    print('Failed to get Version:', e)
 "
 }
 
 function endpoint() {
 if [[ ! $1 == "" ]]; then {
-	echo "W.I.P"
+	if [[ $1 =~ "https://" || $1 =~ "http://" ]]; then {
+		printf 'This will set your endpoint to "%s" (This feature is not yet implemented, if you are seeing this message you should not have this version of the Bracelet CLI.)\n' "$1"
+		python3 -c "
+try:
+    import bracelet
+    bracelet.__endpoint__ = '"$1"'
+    print('Bracelet Endpoint: "$1"')
+except Exception as e:
+    print('Failed to set Endpoint:', e)
+		"
+		return
+	} else {
+	printf '"%s" is not a valid URL (URLs must begin with http:// or https://)' "$1"
 	return
+	}
+	fi
 }
 fi
 python3 -c "
@@ -52,7 +66,7 @@ try:
     import bracelet
     print('Bracelet Endpoint:', bracelet.__endpoint__)
 except Exception as e:
-    print('Failed to get endpoint:', e)
+    print('Failed to get Endpoint:', e)
 "
 }
 
